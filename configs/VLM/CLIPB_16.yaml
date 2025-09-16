@@ -1,0 +1,44 @@
+# train_file: ["./datasets/DGM4/metadata_split/bbc/train.json"]
+# train_file: ["./datasets/DGM4/metadata_split/bbc/test.json"]  
+# val_file: ["./datasets/DGM4/metadata_split/bbc/test.json"]  
+# train_file: ["./datasets/DGM4/json/sub_data/sampled_val_randn1K.json"]  
+# val_file: ["./datasets/DGM4/json/sub_data/sampled_val_randn1K.json"]  
+# schedular: {sched: cosine, lr: 1.0e-3, epochs: 1, min_lr: 1.0e-5, decay_rate: 1, warmup_lr: 1.0e-5, warmup_epochs: 1, cooldown_epochs: 0}
+
+
+# 注意科学计数需要1.0e多少
+# VIB
+vib: true
+sample_size: 5 # img, txt, fusion sample size
+frozen_params: true
+img_drop_rate: 0.0
+txt_drop_rate: 0.0 # 新版本针对我们的模型
+drop_rate: 0.0  # 丢弃率 原始参数，
+vib_dim: 16
+# vib_ver_MSL: VIBertV1
+# vib_ver_MSL: ['VIBertV1', 'VIBertV1']
+# vib_ver_MSL: ['VLMS_MFND', 'VIBertV1_Raw']
+# vib_ver_MSL: ['VIBertV6', 'VIBertV6']
+vib_ver_MSL: ['VIBertV6PE', 'VIBertV6PE']
+# vib_ver_MSL: ['VIBertV4', 'VIBertV4']
+# vib_ver_MSL: ['VIBertV2', 'VIBertV2']
+fusion_type: 'concat'  # CA cross attention, concat mean concate
+# vib_ver_MCL: VIBertV1 # 也可以作为MLP的层
+# vib_ver_MCL: VIBertV1_Raw # 也可以作为MLP的层
+vib_ver_MCL: VIBertV6PE # 也可以作为MLP的层
+# vib_ver_MCL: VIBertV4 # 也可以作为MLP的层
+# vib_ver_MCL: MLPCLS # 也可以作为MLP的层 # MLPCLS
+# mlp_type: ['LLGX3', 'LX1'] # 第一个参数表示encoder 结构， 第二个参数表示decoder 结构
+mlp_type: ['LRX3', 'LX1'] # 第一个参数表示encoder 结构， 第二个参数表示decoder 结构
+# mlp_type: ['LGX3', 'LX1'] # 第一个参数表示encoder 结构， 第二个参数表示decoder 结构
+# LR表示linear+relu * 3层， LLR表示 线性+归一化+ReLU 层， G表示GELU
+vib_lammbda: 0.5
+vib_beta: 1.0e-5
+visualization: true
+kl_annealing: true #false , true
+# visualization: false
+
+#new parameters
+vib_drop_rate: 0.0
+align_loss: false # 新增的对齐loss
+

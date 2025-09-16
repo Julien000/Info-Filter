@@ -1,0 +1,83 @@
+train_file: ["./datasets/DGM4/metadata_split/bbc/train.json"]
+val_file: ["./datasets/DGM4/metadata_split/bbc/test.json"]
+# train_file: ["./datasets/DGM4/metadata_split/bbc/test.json"]
+# train_file: ["./datasets/DGM4/metadata_split/washington_post/train.json"]     
+# val_file: ["./datasets/DGM4/metadata_split/washington_post/test.json"]     
+# val_file: ["./datasets/DGM4/metadata_split/guardian/test.json"]     
+# val_file: ["./datasets/DGM4/metadata_split/usa_today/test.json"]     
+# val_file: ["./datasets/DGM4/metadata_split/washington_post/test.json"]     
+# val_file: ["./datasets/DGM4/json/yzfk/bbc_TSNE_data.json"]     
+# train_file: ["./datasets/DGM4/json/sub_data/sampled_val_balance1K.json"]  
+# val_file: ["./datasets/DGM4/json/sub_data/sampled_val_balance1K.json"]  
+# train_file: ["./datasets/DGM4/metadata/train.json"]
+# val_file: ["./datasets/DGM4/metadata/val.json"] 
+# train_file: ["./datasets/DGM4/metadata_split/bbc/train.json"]
+# val_file: ["./datasets/DGM4/metadata_split/bbc/val.json"] 
+# only fake
+# val_file: ["./datasets/DGM4/json/yzfk/only_fake/bbc_FAKE_test.json"] 
+# val_file: ["./datasets/DGM4/json/yzfk/only_fake/guardian_FAKE_test.json"] 
+# val_file: ["./datasets/DGM4/json/yzfk/only_fake/usa_today_FAKE_test.json"] 
+# val_file: ["./datasets/DGM4/json/yzfk/only_fake/washington_FAKE_test.json"] 
+
+bert_config: './configs/config_bert.json'
+img_encoder: "./ckpt/deit_base_patch16_224-b5f2ef4d.pth"
+
+image_res: 224
+vision_width: 768
+embed_dim: 256
+# batch_size_train: 256
+# batch_size_val: 256
+batch_size_train: 64
+batch_size_val: 64
+temp: 0.07
+queue_size: 65536
+momentum: 0.995
+alpha: 0.4
+max_words: 50
+label_smoothing: 0.0
+
+loss_MAC_wgt: 0.1
+loss_bbox_wgt: 0.1
+loss_giou_wgt: 0.1
+loss_TMG_wgt: 1
+loss_MLC_wgt: 1
+
+loss_BIC_wgt: 1.0
+loss_img_wgt: 1
+loss_txt_wgt: 1
+
+align_loss: false # 新增的对齐loss
+
+#hammer
+fusion_type: 'concat'
+vib_ver_MSL: Hammer
+vib_ver_MCL: Hammer
+frozen_params: true
+optimizer: {opt: adamW, lr: 1.0e-3, lr_img: 1.0e-4, weight_decay: 0.001}
+schedular: {sched: cosine, lr: 1.0e-3, epochs: 10, min_lr: 1.0e-5, decay_rate: 1, warmup_lr: 1.0e-5, warmup_epochs: 2, cooldown_epochs: 0}
+
+#NEW PARAMTERS    
+visualization: false #true, false
+onlyfake: false # testing for evaluation metrics
+# onlyfake: true # 一般情况为false
+
+vib_ver_MSL: ['VIBertV6', 'VIBertV6']
+fusion_type: 'concat' # CA cross attention, concat mean concate
+vib_ver_MCL: 'VIBertV6' # 也可以作为MLP的层
+mlp_type: ['LRX3', 'LX1'] # 第一个参数表示encoder 结构， 第二个参数表示decoder 结构
+vib_lammbda: 0.5
+vib_beta: 1.0e-5
+visualization: false
+vib_drop_rate: 0.0
+kl_annealing: true # false , true
+align_loss: false  # 新增的对齐loss
+vib: true
+sample_size: 5 # img, txt, fusion sample size
+frozen_params: true
+img_drop_rate: 0.0
+txt_drop_rate: 0.0 # 新版本针对我们的模型
+drop_rate: 0.0  # 丢弃率 原始参数，
+vib_dim: 16
+
+
+
